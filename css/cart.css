@@ -1,0 +1,115 @@
+/* css/cart.css - Thành viên 3 phụ trách:
+   Giỏ hàng, dòng sản phẩm, tổng tiền, tóm tắt đơn, modal thành công và thông báo toast */
+
+.cart-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    overflow-wrap: break-word;
+}
+
+.cart-line small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.qty button {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    transition: background 0.15s ease;
+}
+
+.qty button:hover {
+    background: #eef3e9;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 0;
+    font-size: 20px;
+}
+
+.cart-total strong {
+    color: var(--green);
+}
+
+.full {
+    width: 100%;
+}
+
+.checkout-summary {
+    padding: 18px;
+    background: #eef3e9;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+#checkout-summary {
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.success {
+    text-align: center;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: #e4f0e4;
+    color: #23613f;
+    font-size: 24px;
+}
+
+.success > strong {
+    display: block;
+    padding: 15px;
+    background: #eef3e9;
+    border-radius: 12px;
+    color: var(--green);
+    margin: 20px 0;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #153e2d;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(16, 60, 43, 0.25);
+    display: none;
+    z-index: 100;
+}
+
+/* Bật hiển thị Toast khi cart.js thêm class .show */
+.toast.show {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .toast {
+        width: calc(100% - 32px);
+        text-align: center;
+        font-size: 14px;
+    }
+}

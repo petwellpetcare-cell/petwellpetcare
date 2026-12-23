@@ -1,0 +1,488 @@
+/* css/forms.css - Thành viên 4 phụ trách:
+   Biểu mẫu Booking / Adoption / Partners / Checkout */
+
+/* === 1. Dùng chung cho ô nhập liệu & ghi chú mô phỏng === */
+.booking-form input,
+.booking-form select,
+.inline-form input,
+.inline-form select,
+.partner-form input,
+.partner-form select,
+.checkout-grid input {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 15px;
+    color: var(--ink);
+    min-width: 0;
+    width: 100%;
+}
+
+.demo-note {
+    font-size: 12px;
+    color: #516357;
+    line-height: 1.5;
+}
+
+form .demo-note {
+    grid-column: 1 / -1;
+    display: block;
+    margin: 6px 0;
+}
+
+.form-status {
+    font-size: 13px;
+    color: #3f805b;
+    align-self: center;
+}
+
+/* === 2. Biểu mẫu Đặt lịch (Booking) === */
+.booking {
+    background: #fff;
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.booking-form label,
+.checkout-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 700;
+    color: #56665b;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.booking-form button {
+    align-self: end;
+}
+
+/* === 3. Nhận nuôi (Adoption) & Sứ mệnh (About) === */
+.adoption-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f0f0eb;
+    border-radius: 30px;
+    overflow: hidden;
+    min-height: 360px;
+}
+
+.adoption-panel img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.adoption-panel > div {
+    padding: 50px;
+    align-self: center;
+    min-width: 0;
+}
+
+.adoption-panel h3 {
+    font-size: 28px;
+    margin: 0 0 15px;
+}
+
+.adoption-panel p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.inline-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.inline-form > * {
+    flex-basis: 100%;
+}
+
+.inline-form h3 {
+    width: 100%;
+    font-size: 25px;
+}
+
+.inline-form input,
+.inline-form select {
+    flex: 1 1 195px;
+}
+
+.mission {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center;
+}
+
+.mission > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.mission > div:nth-child(2) {
+    font-size: 19px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 30px;
+    color: #77847a;
+    font-size: 14px;
+}
+
+/* === 4. Đối tác (Partners) === */
+.partners {
+    background: #103f2d;
+    color: #f4f5e9;
+    padding: 90px 6.4%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.partners > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.partners h1 em {
+    color: #d9e9c8;
+}
+
+.partners > div > p:not(.eyebrow) {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #d4e0d6;
+    max-width: 480px;
+    margin: 28px 0;
+}
+
+.partner-form {
+    padding: 25px;
+    background: #ffffff16;
+    border: 1px solid #ffffff2b;
+    border-radius: 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.partner-form button,
+.partner-form span {
+    grid-column: 1 / -1;
+}
+
+.partner-form .demo-note {
+    color: #fff;
+}
+
+.light-status {
+    color: #e5efdf;
+}
+
+.partner-feature-image {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 24px;
+    margin-top: 28px;
+    border: 1px solid #ffffff30;
+}
+
+/* === 5. Biểu mẫu Thanh toán (Checkout Modal) === */
+.checkout-modal {
+    width: min(650px, 100%);
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.checkout-grid .wide {
+    grid-column: 1 / -1;
+}
+
+.checkout-modal h3 {
+    margin: 25px 0 12px;
+}
+
+.radio {
+    display: block;
+    margin: 12px 0;
+    color: #526158;
+    cursor: pointer;
+}
+
+.radio input {
+    margin-right: 8px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === 7. Responsive riêng cho Biểu mẫu === */
+@media (max-width: 1000px) {
+    .booking-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .partners {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 70px 5%;
+    }
+}
+
+@media (max-width: 720px) {
+    .partners {
+        padding: 48px 5%;
+    }
+
+    .mission,
+    .adoption-panel,
+    .booking-form,
+    .partner-form,
+    .checkout-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inline-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .adoption-panel img {
+        height: 260px;
+    }
+
+    .adoption-panel > div {
+        padding: 28px;
+    }
+
+    .partner-form button,
+    .partner-form span,
+    .checkout-grid .wide {
+        grid-column: auto;
+    }
+
+    .form-status {
+        margin: 0;
+    }
+}
+
+/* === Ask PetWell Chatbot === */
+.chat-launch {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 45;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(23, 75, 53, 0.28);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chat-launch:hover {
+    background: #103726;
+    transform: translateY(-2px);
+}
+
+.chatbox {
+    position: fixed;
+    right: 22px;
+    bottom: 80px;
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(520px, calc(100vh - 110px));
+    background: #fff;
+    border: 1px solid #d9dfd9;
+    border-radius: 22px;
+    box-shadow: 0 22px 54px rgba(20, 40, 30, 0.22);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 55;
+}
+
+.chatbox.open {
+    display: flex;
+}
+
+.chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--green);
+    color: #fff;
+}
+
+.chat-head b {
+    font-size: 15px;
+}
+
+.chat-head button {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+
+.chatbox #chat-history {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+    max-height: 280px;
+    background: #f8f9f6;
+}
+
+.chatbox .bubble {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    word-wrap: break-word;
+}
+
+.chatbox .bubble.bot {
+    align-self: flex-start;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid #e1e6df;
+    border-bottom-left-radius: 4px;
+}
+
+.chatbox .bubble.user {
+    align-self: flex-end;
+    background: var(--green);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chatbox .bubble a {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px 6px;
+    background: #fff;
+    border-top: 1px solid #eef1ec;
+}
+
+.chat-suggestions button {
+    border: 1px solid #d5ded4;
+    background: #f4f7f2;
+    color: var(--green);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chat-suggestions button:hover {
+    background: #e7efe4;
+}
+
+.chatbox #chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    background: #fff;
+    border-top: 1px solid #eef1ec;
+}
+
+.chatbox #chat-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d2dad2;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.chatbox #chat-input:focus {
+    border-color: var(--green);
+}
+
+.chatbox #chat-form button {
+    border: 0;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 9px 16px;
+    cursor: pointer;
+}
+
+.chatbox #chat-form button:hover {
+    background: #103726;
+}
+
+@media (max-width: 600px) {
+    .chatbox {
+        right: 12px;
+        bottom: 72px;
+        width: calc(100vw - 24px);
+    }
+    .chat-launch {
+        right: 14px;
+        bottom: 14px;
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+}

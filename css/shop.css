@@ -1,0 +1,561 @@
+/* css/shop.css - Thành viên 2 phụ trách:
+   Dịch vụ, bảng giá <table>, Pet Shop, bộ lọc, modal xem chi tiết sản phẩm và responsive riêng */
+
+/* === 1. Quy trình & Tiêu đề khu vực === */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 90px;
+}
+
+.steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.steps span {
+    display: block;
+    padding: 19px 22px;
+    border: 1px solid var(--line);
+    border-radius: 23px;
+    background: #fff;
+    font-weight: 700;
+    color: #68746d;
+    overflow-wrap: break-word;
+}
+
+.steps span:first-child {
+    color: var(--green);
+}
+
+.section-head {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr;
+    align-items: end;
+    gap: 8%;
+    margin-bottom: 46px;
+}
+
+.section-head > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.section-head h1,
+.section-head h2,
+.feature h2,
+.sitting h2,
+.mission h1,
+.shop-band h2,
+.partners h1 {
+    font-size: clamp(30px, 3.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-weight: 800;
+}
+
+.section-head > p {
+    font-size: 20px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+/* === 2. Thẻ dịch vụ & Bảng so sánh giá (<table> HTML5) === */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card,
+.product-card {
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    overflow: hidden;
+    background: #fff;
+    min-width: 0;
+    overflow-wrap: break-word;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover,
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(23, 75, 53, 0.08);
+}
+
+.service-card > img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body h3 {
+    font-size: 25px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+}
+
+.card-body p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0 20px;
+    color: #78837b;
+    font-weight: 700;
+}
+
+.price-row b {
+    color: var(--green);
+}
+
+.table-wrap {
+    margin-top: 32px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #dde3dc;
+    border-radius: 20px;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    min-width: 600px;
+}
+
+.price-table caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--green);
+    padding: 18px 22px 8px;
+}
+
+.price-table th,
+.price-table td {
+    padding: 14px 22px;
+    text-align: left;
+    border-top: 1px solid #e7ece6;
+}
+
+.price-table thead th {
+    background: #f2f6f0;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.price-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+/* === 3. Khu vực Cửa hàng nổi bật & Danh mục === */
+.shop-band {
+    background: #103f2d;
+    color: #f4f5e9;
+    padding: 90px 6.4%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.shop-band > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.eyebrow.light {
+    color: #dce7d9;
+}
+
+.shop-band h2 em {
+    color: #d9e9c8;
+}
+
+.shop-band > div:first-child > p:not(.eyebrow) {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #d4e0d6;
+    max-width: 480px;
+    margin: 28px 0;
+}
+
+.shop-band .btn {
+    margin-top: 8px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.category-tile {
+    min-height: 160px;
+    border: 1px solid #ffffff38;
+    border-radius: 26px;
+    background: #ffffff18;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    overflow-wrap: break-word;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.category-tile:hover {
+    background: #ffffff28;
+    transform: translateY(-2px);
+}
+
+.category-tile small {
+    color: #d5e3d4;
+}
+
+.category-tile b {
+    font-size: 24px;
+}
+
+.category-tile span {
+    color: #d2e0d5;
+}
+
+/* === 4. Bộ lọc & Lưới sản phẩm Pet Shop === */
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.filters input,
+.filters select {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 15px;
+    color: var(--ink);
+    min-width: 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    border-radius: 24px;
+    cursor: pointer;
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info small {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    color: #8b9b8c;
+    font-weight: 800;
+}
+
+.product-info h3 {
+    font-size: 20px;
+    margin: 9px 0;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 40px;
+}
+
+.product-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.product-bottom b {
+    color: var(--green);
+    font-size: 18px;
+}
+
+.add-btn {
+    border: 0;
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+    background: #103726;
+}
+
+/* === 5. Khu vực Feature & Sitting === */
+.feature,
+.sitting {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.feature > *,
+.sitting > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.feature-image img,
+.sitting > img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 35px;
+}
+
+.feature h2,
+.sitting h2 {
+    margin-bottom: 25px;
+}
+
+.feature .btn,
+.sitting .btn {
+    margin-top: 22px;
+}
+
+.sitting {
+    background: #edf3e9;
+}
+
+/* === 6. Cửa sổ nổi (Modal) & Chi tiết sản phẩm === */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #0a2119a8;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 60;
+}
+
+/* Bật hiển thị Modal khi shop.js thêm class .open */
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal {
+    background: #fbfbf7;
+    border-radius: 28px;
+    padding: 35px;
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    position: relative;
+}
+
+.modal h2 {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+    margin: 0 0 25px;
+    padding-right: 28px;
+}
+
+.close {
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    border: 0;
+    background: none;
+    font-size: 26px;
+    color: var(--ink);
+}
+
+.product-modal {
+    width: min(750px, 100%);
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.product-detail-grid img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.product-detail-grid h3 {
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.product-detail-grid p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.product-detail-grid strong {
+    display: block;
+    font-size: 24px;
+    color: var(--green);
+    margin: 14px 0 18px;
+}
+
+/* === 7. Responsive riêng cho Dịch vụ, Cửa hàng & Modal === */
+@media (max-width: 1180px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1000px) {
+    .steps {
+        margin-bottom: 64px;
+    }
+
+    .steps span {
+        padding: 14px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shop-band {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 70px 5%;
+    }
+
+    .filters,
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .section-head {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 36px;
+    }
+
+    .service-grid,
+    .feature,
+    .sitting,
+    .product-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-band {
+        padding: 48px 5%;
+    }
+
+    .category-tile {
+        padding: 16px;
+    }
+
+    .category-tile b {
+        font-size: 20px;
+    }
+
+    .filters input {
+        grid-column: 1 / -1;
+    }
+
+    .filters select {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .product-grid {
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 165px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-info h3 {
+        font-size: 17px;
+    }
+
+    .product-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .feature-image img,
+    .sitting > img {
+        height: 320px;
+    }
+
+    .modal-backdrop {
+        padding: 10px;
+    }
+
+    .modal {
+        padding: 25px 18px;
+    }
+
+    .modal h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid,
+    .filters,
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}

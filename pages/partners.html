@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Partners | PetWell</title>
+    <link rel="icon" type="image/png" href="../images/logo-paw.png">
+    <meta name="description" content="Connect your veterinary clinic, grooming studio, pet shop, or rescue with PetWell.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/shop.css">
+    <link rel="stylesheet" href="../css/cart.css">
+    <link rel="stylesheet" href="../css/forms.css">
+</head>
+<body>
+<div class="announcement">BETTER CARE FOR EVERY PET · ALL IN ONE PLACE</div>
+<header class="header">
+    <a class="brand" href="../index.html">
+        <img class="brandmark-img" src="../images/logo-paw.png" alt="PetWell logo">
+        <span><b>PetWell</b><small>CARE MADE SIMPLE</small></span>
+    </a>
+    <nav id="nav" aria-label="Main navigation">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="services.html">Services</a></li>
+            <li class="nav-item"><a href="shop.html">Pet Shop</a></li>
+            <li class="nav-item"><a href="adoption.html">Adoption</a></li>
+            <li class="nav-item"><a href="about.html">About</a></li>
+            <li class="nav-item"><a href="partners.html" aria-current="page">Partners</a></li>
+            <li class="nav-item"><a href="blog.html">Blog</a></li>
+        </ul>
+    </nav>
+    <div class="head-actions">
+        <button class="cart-pill" id="show-cart" type="button">Cart <i id="cart-count">0</i></button>
+        <a class="btn btn-dark" href="booking.html">Book a service</a>
+        <button class="mobile-menu" id="menu" aria-label="Open menu" type="button">☰</button>
+    </div>
+</header>
+<main>
+
+<section class="partners" id="partners">
+    <div>
+        <p class="eyebrow light">BETTER TOGETHER</p>
+        <h1>Care providers,<br><em>let's connect.</em></h1>
+        <p>Are you a veterinary clinic, groomer, pet sitter, pet store, or rescue organization? Partner with PetWell.</p>
+        <img class="partner-feature-image" alt="Dog and cat walking together in an autumn park" src="../images/partners-walk.jpg">
+    </div>
+    <form class="partner-form" id="partner-form" novalidate>
+        <input placeholder="Business / Organization name" required>
+        <input placeholder="Contact person" required>
+        <input placeholder="Email address" required type="email">
+        <select aria-label="Provider type">
+            <option>Veterinary clinic</option>
+            <option>Grooming studio</option>
+            <option>Pet sitting</option>
+            <option>Pet store</option>
+            <option>Rescue organization</option>
+        </select>
+        <button class="btn btn-light" type="submit">Become a partner</button>
+        <span class="form-status light-status" id="partner-status"></span>
+    </form>
+</section>
+
+</main>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+
+
+<button class="chat-launch" type="button" id="chat-toggle">✦ Ask PetWell</button>
+<div aria-label="PetWell Assistant" class="chatbox" id="chatbox" role="dialog">
+    <div class="chat-head">
+        <b>PetWell Assistant</b>
+        <button aria-label="Close chat" type="button">&times;</button>
+    </div>
+    <div aria-live="polite" id="chat-history" role="log">
+        <div class="bubble bot">Hi! I am the PetWell demo assistant. What would you like to explore today?</div>
+    </div>
+    <div class="chat-suggestions">
+        <button type="button">Pet care services</button>
+        <button type="button">Pet shop products</button>
+        <button type="button">Booking</button>
+        <button type="button">Adoption</button>
+    </div>
+    <form id="chat-form">
+        <input aria-label="Message" autocomplete="off" id="chat-input" placeholder="Type your question..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+<footer class="footer">
+    <div class="footer-main">
+        <div>
+            <img class="brandmark-img" src="../images/logo-paw.png" alt="PetWell logo">
+            <h2>PetWell</h2>
+            <small>CARE MADE SIMPLE</small>
+            <p>Better care for every pet, all in one place.</p>
+        </div>
+        <div>
+            <b>Explore</b>
+            <a href="services.html">Our services</a>
+            <a href="shop.html">Pet shop</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="blog.html">Blog</a>
+        </div>
+        <div>
+            <b>Discover</b>
+            <a href="about.html">About PetWell</a>
+            <a href="partners.html">Become a partner</a>
+            <a href="booking.html">Book a service</a>
+            <button id="footer-cart" class="plain" type="button">Cart</button>
+        </div>
+        <div>
+            <b>Say hello</b>
+            <a href="mailto:hello@petwell.example">hello@petwell.example</a>
+            <span>Social links can be added later</span>
+        </div>
+    </div>
+    <div class="policy-links">
+        <a href="policies.html#returns">Returns &amp; Refunds</a>
+        <a href="policies.html#privacy">Privacy Policy</a>
+        <a href="policies.html#terms">Terms of Use</a>
+        <a href="policies.html#shipping">Shipping Policy</a>
+        <a href="policies.html#disclaimer">Disclaimer</a>
+    </div>
+    <div class="copyright">© 2026 PetWell · A pet care platform concept <span>Academic coursework demo – no real commercial transactions</span></div>
+</footer>
+
+<div class="modal-backdrop" id="cart-modal">
+    <div class="modal" role="dialog" aria-modal="true">
+        <button class="close" aria-label="Close" type="button">×</button>
+        <p class="eyebrow">YOUR PETWELL BAG</p>
+        <h2>Shopping cart</h2>
+        <div id="cart-items"></div>
+        <template id="cart-row">
+            <div class="cart-line">
+                <div><b></b><small></small><button class="plain text-link" type="button">Remove</button></div>
+                <div class="qty">
+                    <button aria-label="Decrease quantity" type="button">−</button>
+                    <span></span>
+                    <button aria-label="Increase quantity" type="button">+</button>
+                </div>
+            </div>
+        </template>
+        <div class="cart-total"><b>Total</b><strong id="cart-total">₫0</strong></div>
+        <button class="btn btn-dark full" id="pay" type="button">Proceed to checkout</button>
+        <p class="demo-note">Simulated checkout – no real payment is processed.</p>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="product-modal">
+    <div class="modal product-modal" role="dialog" aria-modal="true">
+        <button class="close" aria-label="Close" type="button">×</button>
+        <div id="product-detail">
+            <div class="product-detail-grid">
+                <img id="detail-image" alt="Product" src="">
+                <div>
+                    <p class="eyebrow">PETWELL SHOP</p>
+                    <h3 id="detail-name"></h3>
+                    <p id="detail-description"></p>
+                    <p id="detail-stock"></p>
+                    <strong id="detail-price"></strong>
+                    <button id="detail-add" class="btn btn-dark" type="button">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="checkout-modal">
+    <div class="modal checkout-modal" role="dialog" aria-modal="true">
+        <button class="close" aria-label="Close" type="button">×</button>
+        <p class="eyebrow">SECURE CHECKOUT · DEMO</p>
+        <h2>Complete your order.</h2>
+        <p class="demo-note">This is a simulated checkout for academic purposes. No real payment will be charged.</p>
+        <form id="checkout-form" novalidate>
+            <div class="checkout-grid">
+                <label>Full name<input name="name" required placeholder="Your full name"></label>
+                <label>Phone number<input name="phone" required type="tel" placeholder="09xxxxxxxx"></label>
+                <label class="wide">Shipping address<input name="address" required placeholder="Street, ward, district, city"></label>
+                <label class="wide">Email<input name="email" required type="email" placeholder="you@example.com"></label>
+            </div>
+            <h3>Payment method</h3>
+            <label class="radio"><input checked name="payment" type="radio" value="COD"> Cash on Delivery (COD – demo)</label>
+            <label class="radio"><input name="payment" type="radio" value="Bank transfer"> Bank transfer (demo)</label>
+            <label class="radio"><input name="payment" type="radio" value="E-wallet"> E-wallet (demo)</label>
+            <div class="checkout-summary" id="checkout-summary"></div>
+            <button class="btn btn-dark full" type="submit">Confirm order</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="success-modal">
+    <div class="modal success" role="dialog" aria-modal="true">
+        <div class="success-icon">✓</div>
+        <p class="eyebrow">ORDER RECEIVED</p>
+        <h2>Thank you!</h2>
+        <p>Your simulated order has been recorded.</p>
+        <strong id="order-id"></strong>
+        <p class="demo-note">No money was charged. This confirmation is strictly for our coursework demo.</p>
+        <button class="btn btn-dark full" type="button">Continue exploring</button>
+    </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/shop.js"></script>
+<script src="../js/forms.js"></script>
+</body>
+</html>
